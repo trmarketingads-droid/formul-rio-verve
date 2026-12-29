@@ -36,6 +36,7 @@ a { color:inherit; }
 :focus-visible { outline:2px solid var(--marrom); outline-offset:3px; }
 h1:focus-visible,h2:focus-visible { outline:none; }
 
+.faixa { background:var(--marrom); color:var(--off); text-align:center; font-weight:500; padding:.7rem 1.5rem; line-height:1.35; }
 header { display:flex; justify-content:space-between; align-items:center; padding:1.5rem 6vw; }
 .marca { font-family:'Qasbyne',Georgia,serif; font-size:1.25rem; text-decoration:none; }
 .etapa { font:400 .75rem 'IBM Plex Mono',monospace; color:var(--suave); }
@@ -87,6 +88,7 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
 /* Tela final */
 .fim { background:var(--marrom); color:var(--off); }
 .fim .etapa,.fim .barra { visibility:hidden; }
+.fim .faixa { display:none; }
 .fim :focus-visible { outline-color:var(--azul); }
 #final { max-width:680px; margin:auto; }
 #final h2 { color:var(--bege); font-size:clamp(2rem,4.4vw,3.4rem); line-height:1.12; }
@@ -111,6 +113,7 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
 </style>
 </head>
 <body>
+<p class="faixa">Preencha o formulário abaixo</p>
 <header>
   <a class="marca" href="https://vervelab.com.br">verve marketing</a>
   <span class="etapa" id="etapa" aria-live="polite"></span>
