@@ -53,11 +53,11 @@ h2 { font-size:clamp(1.75rem,2.9vw,2.5rem); line-height:1.18; }
 .campo { padding-bottom:1.6rem; }
 .campo label { display:block; font-weight:500; }
 .campo input {
-  width:100%; padding:.55rem 0 .6rem; border:0; border-bottom:1px solid var(--campo); border-radius:0;
-  background:none; color:inherit; font:inherit; font-size:1.0625rem; font-weight:700; outline:none; transition:border-color .2s,box-shadow .2s;
+  width:100%; margin-top:.5rem; padding:.8rem 1rem; border:1px solid var(--campo); border-radius:0;
+  background:#fff; color:inherit; font:inherit; font-size:1.0625rem; font-weight:700; outline:none; transition:border-color .2s,box-shadow .2s;
 }
-.campo input:focus { border-color:var(--marrom); box-shadow:0 1px 0 var(--marrom); }
-.campo input[aria-invalid=true] { border-color:var(--erro); box-shadow:0 1px 0 var(--erro); }
+.campo input:focus { border-color:var(--marrom); box-shadow:0 0 0 1px var(--marrom); }
+.campo input[aria-invalid=true] { border-color:var(--erro); box-shadow:0 0 0 1px var(--erro); }
 
 .opcao { display:flex; align-items:center; gap:1rem; min-height:3.5rem; padding:.8rem 1rem; border-bottom:1px solid var(--linha); cursor:pointer; transition:background .2s; }
 .opcao:first-child { border-top:1px solid var(--linha); }
