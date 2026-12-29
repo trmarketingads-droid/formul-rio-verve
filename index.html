@@ -135,10 +135,8 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
 
 <script>
 // ───────── CONFIGURAÇÃO ─────────
-// E-mail que recebe as respostas. O envio é feito pelo FormSubmit (formsubmit.co).
-// No primeiro envio, chega nesse e-mail um pedido de confirmação: clique nele uma vez para ativar.
-// Depois de ativar, dá para trocar o e-mail abaixo pelo código que o FormSubmit informa.
-const EMAIL = 'contato.grupoverve@gmail.com';
+// Endereço do app da Web do Google Apps Script que manda as respostas para o Gmail (termina em /exec)
+const ENVIO = 'https://script.google.com/macros/s/AKfycbyMskQTAnpXtTEOCoHDkGA8hFwxErJahFLdwCo9pH-Odfp33QpP6Iqz6ILGcY67O-IOcw/exec';
 // WhatsApp usado só como alternativa, se o envio falhar (país + DDD + número)
 const WHATSAPP = '5544999259338';
 // ────────────────────────────────
@@ -248,13 +246,11 @@ async function enviar() {
   const lista = respostas(), botao = $('avancar');
   const fone = $('whatsapp').value.replace(/\D/g, '');
   const corpo = {
-    _subject: `Novo lead: ${$('nome').value.trim()}`,
-    _template: 'table',
-    _captcha: 'false',
-    _honey: form.elements._honey.value,
-    ...Object.fromEntries(lista)
+    isca: form.elements._honey.value,
+    nome: $('nome').value.trim(),
+    fone: fone.length <= 11 ? '55' + fone : fone,
+    respostas: lista
   };
-  if (fone.length <= 11) corpo['Abrir conversa'] = `https://wa.me/55${fone}`;
 
   botao.disabled = true;
   botao.textContent = 'Enviando…';
@@ -262,15 +258,9 @@ async function enviar() {
   $('falha').hidden = true;
   let ok = false;
   try {
-    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-      body: JSON.stringify(corpo),
-      signal: AbortSignal.timeout(20000)
-    });
-    const j = await r.json();
-    ok = r.ok && String(j.success) === 'true';
-    if (!ok) console.warn('FormSubmit:', j.message);
+    // Sem cabeçalho Content-Type: o Apps Script não aceita a verificação prévia (CORS) que ele provoca
+    const r = await fetch(ENVIO, { method: 'POST', body: JSON.stringify(corpo), signal: AbortSignal.timeout(30000) });
+    ok = (await r.json()).ok === true;
   } catch (e) { console.warn('Falha no envio:', e); }
   botao.disabled = false;
   $('voltar').disabled = false;
