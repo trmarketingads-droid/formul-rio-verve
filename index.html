@@ -96,7 +96,15 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
 #final p { margin-top:1.5rem; max-width:54ch; }
 #final .assinatura { margin-top:3.5rem; color:var(--bege); }
 
+footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem 2rem; padding:1.5rem 6vw; border-top:1px solid var(--linha); font-size:.875rem; color:var(--suave); }
+footer nav { display:flex; flex-wrap:wrap; gap:.25rem 1.5rem; }
+footer a { text-underline-offset:.2em; }
+footer a:hover { color:var(--marrom); }
+.fim footer { color:var(--bege); border-color:rgba(229,215,188,.25); }
+.fim footer a:hover { color:var(--off); }
+
 @media (max-width:800px) {
+  footer { padding:1.5rem; }
   header { padding:1.15rem 1.5rem; }
   main { padding:2.25rem 1.5rem 2rem; }
   fieldset { grid-template-columns:minmax(0,1fr); gap:2rem; }
@@ -145,6 +153,10 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
     <p class="assinatura">Mais que uma agência, parceiros de negócio.<br>Verve — Fazemos hoje o que permanece amanhã.</p>
   </section>
 </main>
+<footer>
+  <p>Verve Lab · CNPJ 59.082.553/0001-02 · Cianorte,&nbsp;PR</p>
+  <nav aria-label="Documentos"><a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a></nav>
+</footer>
 
 <script>
 // ───────── CONFIGURAÇÃO ─────────
