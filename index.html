@@ -64,11 +64,11 @@ h2 { font-size:clamp(1.75rem,2.9vw,2.5rem); line-height:1.18; }
 .opcao:has(:checked) { background:var(--azul); }
 @media (hover:hover) { .opcao:not(:has(:checked)):hover { background:rgba(209,226,236,.35); } }
 .opcao:has(:focus-visible) { outline:2px solid var(--marrom); outline-offset:-2px; }
-.opcao input { appearance:none; flex:none; width:1.15rem; height:1.15rem; border:1px solid var(--campo); display:grid; place-content:center; outline:none; cursor:pointer; }
+.opcao input,.aceite input { appearance:none; flex:none; width:1.15rem; height:1.15rem; border:1px solid var(--campo); display:grid; place-content:center; outline:none; cursor:pointer; }
 .opcao input[type=radio] { border-radius:50%; }
-.opcao input:checked { border-color:var(--marrom); background:var(--marrom); }
+.opcao input:checked,.aceite input:checked { border-color:var(--marrom); background:var(--marrom); }
 .opcao input[type=radio]:checked::after { content:''; width:.4rem; height:.4rem; border-radius:50%; background:var(--off); }
-.opcao input[type=checkbox]:checked::after { content:''; width:.32rem; height:.6rem; margin-top:-.15rem; border:solid var(--off); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.opcao input[type=checkbox]:checked::after,.aceite input[type=checkbox]:checked::after { content:''; width:.32rem; height:.6rem; margin-top:-.15rem; border:solid var(--off); border-width:0 2px 2px 0; transform:rotate(45deg); }
 
 .erro { color:var(--erro); font-size:.9375rem; font-weight:500; margin-top:.5rem; }
 .acoes { display:flex; justify-content:flex-end; align-items:center; gap:1.75rem; margin-top:2rem; }
@@ -78,7 +78,11 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
 .avancar:disabled { opacity:.6; cursor:default; }
 .voltar { padding:1.1rem 0; background:none; color:var(--marrom); text-decoration:underline; text-underline-offset:.3em; text-decoration-color:var(--campo); }
 .falha { margin-top:1.25rem; text-align:right; }
-.privacidade { margin-top:1.25rem; text-align:right; font-size:.875rem; color:var(--suave); }
+#termos { width:calc((100% - clamp(3rem,8vw,7rem)) * 6 / 11); margin:1.75rem 0 0 auto; }
+.aceite { display:flex; align-items:flex-start; gap:1rem; padding:.25rem 1rem; cursor:pointer; }
+.aceite input { margin-top:.2rem; }
+.aceite input:focus-visible { outline:2px solid var(--marrom); outline-offset:3px; }
+.aceite a { text-underline-offset:.2em; }
 
 /* Tela final */
 .fim { background:var(--marrom); color:var(--off); }
@@ -96,7 +100,9 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
   .opcao { padding-inline:.75rem; }
   .acoes { justify-content:space-between; }
   .avancar:only-child,.voltar[hidden] + .avancar { width:100%; }
-  .privacidade,.falha { text-align:left; }
+  .falha { text-align:left; }
+  #termos { width:auto; }
+  .aceite { padding-inline:.75rem; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .entra { animation:entra .35s ease both; }
@@ -116,13 +122,16 @@ button { font:500 .8125rem/1.2 'IBM Plex Mono',monospace; cursor:pointer; border
     <noscript><p>Para responder ao formulário, ative o JavaScript ou <a href="https://wa.me/5544999259338">fale com a Verve pelo WhatsApp</a>.</p></noscript>
     <div id="etapas"></div>
     <div id="controles" hidden>
+      <div id="termos" hidden>
+        <label class="aceite"><input type="checkbox" id="aceite" name="aceite" aria-describedby="erro-aceite"><span>Li a <a href="privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e aceito os <a href="termos.html" target="_blank" rel="noopener">Termos de Uso</a>.</span></label>
+        <p class="erro" id="erro-aceite" role="alert" hidden></p>
+      </div>
       <div class="acoes">
         <button type="button" class="voltar" id="voltar">Voltar</button>
         <button type="button" class="avancar" id="avancar">Continuar</button>
       </div>
       <p class="erro falha" id="falha" role="alert" hidden>Não foi possível enviar agora. Tente de novo ou <a id="alternativa" target="_blank" rel="noopener">envie as respostas pelo WhatsApp</a>.</p>
       <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
-      <p class="privacidade" id="privacidade">Usamos seus dados apenas para analisar e responder ao seu contato. <a href="https://vervelab.com.br/privacidade.html" target="_blank" rel="noopener">Política de privacidade</a></p>
     </div>
   </form>
 
@@ -207,7 +216,7 @@ function mostrar(n, focar = true) {
   const ultima = n === telas.length - 1;
   $('avancar').textContent = ultima ? 'Enviar respostas' : 'Continuar';
   $('falha').hidden = true;
-  $('privacidade').hidden = !ultima;
+  $('termos').hidden = !ultima;
   if (focar) { scrollTo(0, 0); $('t' + n).focus({ preventScroll: true }); }
 }
 
@@ -245,6 +254,7 @@ function respostas() {
 async function enviar() {
   const lista = respostas(), botao = $('avancar');
   const fone = $('whatsapp').value.replace(/\D/g, '');
+  lista.push(['Termos e privacidade', 'Aceitos em ' + new Date().toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', dateStyle: 'short', timeStyle: 'short' })]);
   const corpo = {
     isca: form.elements._honey.value,
     nome: $('nome').value.trim(),
@@ -283,7 +293,11 @@ function registrar(metodo, etapa) {
 
 function continuar() {
   if ($('avancar').disabled || !validar(atual)) return;
-  if (atual === telas.length - 1) return enviar();
+  if (atual === telas.length - 1) {
+    const aceitou = $('aceite').checked;
+    erro('aceite', aceitou ? '' : 'Marque o aceite para enviar suas respostas.');
+    return aceitou ? enviar() : $('aceite').focus();
+  }
   registrar('pushState', atual + 1);
   mostrar(atual + 1);
 }
